@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EC23C34 Exam Prediction Dashboard</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e3e7ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:14px}
+header{background:linear-gradient(135deg,#eef2ff,#fff 60%);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 2px;font-size:21px}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:12px 0 6px}
+.sub,small,.mut{color:var(--mut)}.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.stat b{font-size:20px;display:block}
+.bar{height:8px;background:#e8ebf1;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c,#2563eb);border-radius:9px;transition:width .25s}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.uc{font-size:12px}.uc .bar{margin:3px 0}
+.nav,.tabs,.fl{display:flex;gap:6px;overflow-x:auto;margin:12px 0 8px;padding-bottom:3px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:6px 12px;white-space:nowrap}
+button.on{background:var(--c,#1f2937);border-color:var(--c,#1f2937);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.tools{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.rst{color:#b91c1c;border-color:#fecaca}
+.card{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:12px;margin:8px 0}
+.card.done{background:#f0fdf4;border-color:#bbf7d0;border-left-color:#16a34a}.card.done b.t{text-decoration:line-through;color:var(--mut)}
+.card input{width:19px;height:19px;margin-top:2px;accent-color:var(--c);flex:none}.cb{flex:1;min-width:0}
+.row{display:flex;justify-content:space-between;gap:8px}.pct{font-weight:700;color:var(--c)}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+.b{font-size:11.5px;border-radius:6px;padding:1px 8px;background:#eef1f6}
+.b.Easy{background:#dcfce7;color:#166534}.b.Medium{background:#fef3c7;color:#92400e}.b.Hard{background:#fee2e2;color:#991b1b}
+.b.prC{background:#fee2e2;color:#991b1b}.b.prH{background:#ffedd5;color:#9a3412}.b.prM{background:#e0f2fe;color:#075985}.b.prL{background:#eef1f6;color:#475569}
+details{margin-top:6px}summary{cursor:pointer;color:var(--c);font-size:13px}details p{margin:5px 0}
+.sec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:12px 14px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 12px}
+ol,ul{margin:4px 0;padding-left:20px}.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:13px}
+@media(max-width:560px){.wrap{padding:8px}h1{font-size:18px}}
+</style></head><body><div class="wrap">
+<header>
+<h1>EC23C34 Design and Verification using System Verilog</h1>
+<div class="sub">Exam prediction and study tracker · Anna University, B.E. ECE, Semester 6, Regulation 2023</div>
+<div class="meta"><span class="pill">Target: next End Semester exam (100 marks, 3 hrs)</span><span class="pill">3 papers analysed (duplicate photos merged)</span>
+<span class="pill">AT-I: 06.02.2026 (50)</span><span class="pill">AT-II: 09.04.2026 (50)</span><span class="pill">ES: Apr/May 2026 (100)</span></div>
+</header>
+<div id="prog"></div>
+<div class="nav" id="nav"></div>
+<main id="main"></main>
+</div>
+<script>
+/* ===== DATA (analysis) — topic: [name,prob%,difficulty,hours,type,likelyMarks,priority C/H/M/L,why,evidence]; question: [text,marks,tag,prob%,evidence,L/S] ===== */
+const KEY="ec23c34_dashboard_v1";
+const U=[
+{n:"Unit I",t:"VLSI Flow & SV Basics",c:"#2563eb",lh:6,es:19,
+T:[["VLSI Design Flow & Verification Flow (front-end/back-end)",78,"Medium",3,"Concept",7,"C","Flow diagrams are drawn in every paper that covers U1; easy marks if the blocks are memorised.","AT-I Q8a(ii) 6M, Q8b(ii) 6M; ES Q2 2M"],
+["VLSI Technology Overview",75,"Easy",2,"Memory",7,"C","Full Part B sub-question in both papers that covered U1; pure recall.","AT-I Q8b(i) 6M; ES Q11a(i) 7M"],
+["Arrays: fixed, dynamic, queue, associative + inbuilt methods",80,"Medium",4,"Problem-solving",13,"C","Largest U1 slot (ES Q11b = 13M) and also set as 2M and 6M code in AT-I.","AT-I Q3 2M, Q9a(i) 6M; ES Q11b 7+6M"],
+["SoC Architecture & SoC vs Traditional IC",70,"Easy",2,"Memory",6,"H","Definition in ES, comparison plus flow in AT-I.","AT-I Q8a(i) 6M; ES Q1 2M"],
+["Data Types, Strings & Packed Structures",60,"Easy",2,"Problem-solving",6,"H","String-method program was 6M in ES; packed struct example in AT-I.","AT-I Q4 2M; ES Q11a(ii) 6M"],
+["Operators & Casting (static vs dynamic)",60,"Easy",1,"Memory",2,"H","Asked in two consecutive papers; quick 2M.","AT-II Q1 2M; ES Q4 2M"],
+["IP, Subsystems & Chips",35,"Easy",1,"Memory",2,"L","Only one 2M definition so far; cheap to skim.","AT-I Q1 2M"],
+["SystemVerilog Interfaces",25,"Medium",2,"Concept",6,"M","Listed in the syllabus but not observed in any paper (estimate is judgement, not frequency). Reused in testbench work (U3/U5).","Not observed in the 3 papers"]],
+Q:[["Discuss in detail the overview of the various VLSI technologies.",7,"Theory",75,"AT-I Q8b(i) 6M; ES Q11a(i) 7M","L"],
+["With neat blocks explain the front-end and back-end VLSI design flow; differentiate SoC and traditional IC design flow.",13,"Diagram",72,"AT-I Q8a(i)+(ii) 6+6M; ES Q2 2M","L"],
+["Classify the array types with inbuilt methods; write a program to initialise and display a multidimensional array.",13,"Code",78,"AT-I Q9a(i) 6M; ES Q11b 7+6M","L"],
+["Differentiate static and dynamic casting.",2,"Theory",60,"ES Q4; AT-II Q1","S"],
+["Define SoC and its significance; list the steps in the VLSI design verification flow.",2,"Theory",65,"ES Q1, Q2; AT-I Q8b(ii)","S"]],
+S:{seq:"VLSI Technology, then SoC vs IC flow, then design and verification flow, then arrays and methods, then strings/packed structs, casting, IP, interfaces.",dep:"Data types before arrays; interfaces after data types (reused in U3/U5 testbenches).",key:"Front-end/back-end flow diagram; queue methods (push_back, pop_front, size, insert, delete); the array types; $cast vs static casting.",prac:"Redraw both flow diagrams from memory, then code the 10-element array and multidimensional array programs."}},
+{n:"Unit II",t:"Advanced SV Concepts",c:"#7c3aed",lh:6,es:32,
+T:[["Classes, Constructors, Shallow vs Deep Copy",90,"Hard",4,"Problem-solving",15,"C","Occupied Part C in AT-I and ES (compulsory, highest marks). Code plus illustration expected.","AT-I Q10 12M; ES Q16 15M"],
+["Randomization & Constraints (inside, implication, inheritance)",85,"Medium",4,"Concept",13,"C","Present in every paper covering U2, always with code.","AT-II Q2 2M, Q8a 12M; ES Q12b 7+6M"],
+["Procedural Statements & Loops (program writing)",80,"Easy",2,"Problem-solving",6,"H","A small loop program appears in every paper; cheapest marks in the unit.","AT-I Q7 2M, Q9b(i) 6M; ES Q6 2M"],
+["Inheritance & Polymorphism",75,"Medium",3,"Concept",12,"H","6+6M option in AT-II, inheritance in ES Part A and Part B.","AT-II Q8b 6+6M; ES Q3 2M, Q12b(i) 7M"],
+["Tasks & Functions (argument passing)",65,"Easy",2,"Concept",7,"H","Function/task differentiation plus code in AT-I and ES.","AT-I Q9a(ii) 6M; ES Q12a(i) 7M"],
+["Control Processes: fork-join, threads, semaphore",65,"Medium",3,"Concept",6,"H","Threads/fork-join asked as 6M in both papers; semaphore as 2M.","AT-I Q6 2M, Q9b(ii) 6M; ES Q12a(ii) 6M"],
+["Extern Methods & OOP Basics",30,"Easy",1,"Memory",2,"L","Seen once as 2M.","AT-II Q4 2M"]],
+Q:[["Discuss constructor, shallow copy and deep copy with illustration; write the deep copy program and output for class packet with a subclass address range.",15,"Code",88,"AT-I Q10 6+6M; ES Q16 15M (Part C)","L"],
+["Explain randomization and constraints (inside, implication) with syntax and code; write a constraint-inheritance based randomization program.",13,"Code",85,"AT-II Q8a 6+6M; ES Q12b 7+6M","L"],
+["Compute polymorphism using the super keyword; explain abstract-class based polymorphism with code snippets.",13,"Code",68,"AT-II Q8b 6+6M; ES Q12b(i)","L"],
+["Differentiate function and task with code; discuss fork-join methods with an example program.",13,"Code",65,"AT-I Q9a(ii), Q9b(ii); ES Q12a 7+6M","L"],
+["Write a program to find the factorial / sum of N numbers.",2,"Code",80,"AT-I Q7; ES Q6","S"],
+["What are rand_mode enable and disable? Give the syntax. (Also define semaphore.)",2,"Theory",55,"AT-II Q2; AT-I Q6","S"]],
+S:{seq:"Loops and programs, then tasks/functions, then fork-join and semaphore, then classes and constructors, then shallow/deep copy, then inheritance and polymorphism, then randomization and constraints.",dep:"Classes, then inheritance, then polymorphism, then randomization (constraints live inside classes).",key:"Deep copy code (packet + address range class); rand/randc, constraint block, inside, implication (->), constraint inheritance; super.method(), virtual/abstract class; fork join / join_any / join_none.",prac:"Write the Part C copy program twice without notes, then three constraint programs. Keep one alternate Part C answer ready (randomization + inheritance)."}},
+{n:"Unit III",t:"SV for Design & Verification",c:"#0d9488",lh:6,es:19,
+T:[["Functional Coverage & Covergroups (bins, transitions, coverage %)",88,"Hard",5,"Concept",13,"C","Present in AT-II and ES as a 12-13M option, always with code.","AT-II Q9a 6+6M; ES Q13a 7+6M"],
+["Assertions (types, timing, gate examples)",85,"Hard",5,"Concept",13,"C","Paired with coverage as the OR option both times, so prepare both.","AT-II Q9b 6+6M (OR); ES Q13b 7+6M (OR)"],
+["SV Testbench Architecture (blocks/classes)",75,"Medium",3,"Concept",4,"H","Asked as 2M in all three papers; underlies the U5 testbench question.","AT-I Q2 2M; AT-II Q6 2M; ES Q9 2M, Q10 2M"],
+["Unique / Priority case and if",70,"Easy",1,"Memory",2,"H","Two papers in a row as 2M.","AT-I Q5 2M; ES Q5 2M"],
+["Synthesizable RTL",50,"Easy",1,"Memory",2,"M","Seen once as 2M; short definition.","AT-II Q3 2M"],
+["Packages, Hierarchy & Connectivity",20,"Medium",2,"Concept",2,"L","Not observed; syllabus-listed so skim only, do not drop silently.","Not observed in the 3 papers"]],
+Q:[["Explain functional coverage, its types and coverage model; give code for explicit bins and bins for transitions; determine the coverage percentage of a covergroup with example code.",13,"Code",88,"AT-II Q9a 6+6M; ES Q13a 7+6M","L"],
+["What is an assertion? Classify its types; explain features with timing diagram and give SV code for AND / OR / NAND gate assertions.",13,"Diagram",85,"AT-II Q9b 6+6M; ES Q13b 7+6M","L"],
+["List and explain the blocks of the SV testbench architecture; differentiate Verilog and SV testbench.",7,"Theory",45,"Observed only as 2M (AT-I Q2, AT-II Q6, ES Q9); long form is judgement","L"],
+["Summarise the properties of unique-if and unique()-if (and priority).",2,"Theory",70,"AT-I Q5; ES Q5","S"],
+["Briefly explain synthesizable RTL.",2,"Theory",50,"AT-II Q3","S"]],
+S:{seq:"Testbench blocks, then unique/priority and RTL, then covergroups, then assertions, then packages/hierarchy.",dep:"Testbench architecture before coverage and assertions; assertions need clock/timing comfort.",key:"covergroup, coverpoint, explicit bins, transition bins (=>), coverage % = covered bins / total bins x 100; property, sequence, assert property, overlapping implication, timing diagrams.",prac:"Write one covergroup and one AND/OR/NAND assertion with a hand-drawn timing diagram, from scratch, twice."}},
+{n:"Unit IV",t:"EDA Tools & Protocols",c:"#ea580c",lh:6,es:17,
+T:[["SPI Protocol (features, functioning, modes)",92,"Medium",4,"Concept",13,"C","Part C in AT-II and a 13M option in ES. Highest-probability topic in the set.","AT-II Q10 4+8M; ES Q14a 6+7M"],
+["APB Protocol (signals, state diagram, timing)",88,"Medium",4,"Concept",13,"C","13M option in ES plus 2M in AT-II; diagram-heavy and predictable.","ES Q14b 6+7M; AT-II Q7 2M"],
+["I2C / UART (features, packet)",55,"Easy",2,"Memory",2,"M","Examined as 2M each, but only generic 'communication protocols' is named in the syllabus.","AT-II Q5 2M (UART); ES Q7 2M (I2C)"],
+["EDA Tools & Protocol List (VCS/Verdi)",50,"Easy",1,"Memory",2,"M","One 2M recall question in ES.","ES Q8 2M"],
+["Bus Transactions & Use Cases",40,"Medium",2,"Concept",4,"M","Not asked directly; covered indirectly through APB timing and operation.","ES Q14b(ii) (indirect)"]],
+Q:[["Define SPI; discuss its features, functioning, operation modes and transfer modes.",13,"Theory",90,"AT-II Q10 4+8M; ES Q14a 6+7M","L"],
+["State the significance of APB; list and explain its signals; illustrate the state diagram and operation with timing signals.",13,"Diagram",86,"ES Q14b 6+7M; AT-II Q7","L"],
+["Compare SPI, I2C and UART: features, packet format and use cases.",6,"Theory",40,"Judgement: I2C (ES Q7) and UART (AT-II Q5) seen only as 2M","L"],
+["List the features and significance of the I2C protocol.",2,"Theory",50,"ES Q7","S"],
+["State the EDA tools and communication protocols used with SV.",2,"Theory",50,"ES Q8","S"]],
+S:{seq:"SPI, then APB, then I2C/UART quick facts, then EDA tools, then bus transactions.",dep:"Learn APB before the U5 timer block.",key:"SPI: SCLK, MOSI, MISO, SS, CPOL/CPHA modes, master-slave. APB: PCLK, PRESETn, PSEL, PENABLE, PWRITE, PADDR, PWDATA, PRDATA, PREADY, PSLVERR; IDLE, SETUP, ACCESS states.",prac:"Draw the SPI mode waveforms and the APB write/read timing diagram from memory."}},
+{n:"Unit V",t:"APB Timer Block Design",c:"#db2777",lh:6,es:13,
+T:[["RTL for Counter & Registers (4-bit up counter, PIPO)",85,"Medium",4,"Problem-solving",13,"C","Full 13M option in ES; counter loop program also in AT-I (related).","ES Q15a 6+7M; AT-I Q9b(i) 6M (related)"],
+["Verification Testbench: Driver, Monitor, Scoreboard",80,"Hard",5,"Problem-solving",13,"C","OR option of ES Q15 (13M of code); blocks also asked as 2M elsewhere.","ES Q15b 13M; ES Q9 2M; AT-II Q6 2M"],
+["APB Timer Microarchitecture & State Machine",65,"Hard",4,"Concept",7,"H","APB timer asked as 2M; a 13M direct form not yet seen, so estimate leans on APB state diagram (7M).","AT-II Q7 2M; ES Q14b(ii) 7M (U4 overlap)"],
+["EDA Tool Flow & Course Report",20,"Easy",1,"Memory",2,"L","Not observed; syllabus-listed.","Not observed in the 3 papers"]],
+Q:[["Evaluate and implement a 4-bit up counter in SV; write the SV code for a PIPO shift register.",13,"Code",85,"ES Q15a 6+7M","L"],
+["Write the source and test bench for a 3-bit adder using SV architecture blocks: driver, monitor, scoreboard.",13,"Code",80,"ES Q15b 13M (OR with Q15a)","L"],
+["Explain the APB timer block microarchitecture and state machine with register and counter implementation.",7,"Diagram",50,"AT-II Q7 2M; ES Q14b(ii); direct form is judgement","L"],
+["Briefly explain the APB timer protocol.",2,"Theory",65,"AT-II Q7","S"],
+["Describe the general methods to generate test vectors for VLSI design.",2,"Theory",50,"ES Q10","S"]],
+S:{seq:"4-bit counter and PIPO RTL, then 3-bit adder RTL, then testbench (interface, transaction, generator, driver, monitor, scoreboard, env), then APB timer microarchitecture.",dep:"Needs U2 classes, U3 testbench architecture and U4 APB.",key:"Clocked always_ff with reset; PIPO parallel load; testbench skeleton from interface to environment.",prac:"Write the adder DUT plus a full class-based testbench in one sitting; repeat until it compiles in your head."}}
+];
+const PN={C:"Critical",H:"High",M:"Medium",L:"Low"};
+U.forEach((u,ui)=>{u.T=u.T.map(a=>({n:a[0],p:a[1],d:a[2],h:a[3],ty:a[4],m:a[5],pr:a[6],w:a[7],e:a[8]})).sort((a,b)=>b.p-a.p);u.T.forEach((x,i)=>{x.id="t"+ui+"_"+i;x.u=ui});
+u.Q=u.Q.map(a=>({x:a[0],m:a[1],g:a[2],p:a[3],e:a[4],l:a[5]}));u.Q.forEach((x,i)=>x.id="q"+ui+"_"+i)});
+/* ===== STATE ===== */
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}");if(!st||typeof st!=="object"||Array.isArray(st))st={}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let V="s",TB="t",F="all";
+const $=s=>document.querySelector(s),pct=(n,t)=>t?Math.round(n/t*100):0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show=id=>F==="all"||(F==="done")===!!st[id];
+const cnt=u=>({td:u.T.filter(x=>st[x.id]).length,tt:u.T.length,qd:u.Q.filter(x=>st[x.id]).length,qt:u.Q.length});
+/* ===== RENDER ===== */
+function progress(){let a=0,b=0,c=0,d=0;const ks=U.map(u=>{const k=cnt(u);a+=k.td;b+=k.tt;c+=k.qd;d+=k.qt;return k});const p=pct(a+c,b+d);
+$("#prog").innerHTML=`<div class="grid"><div class="stat"><b>${p}%</b>Overall (topics + questions)</div><div class="stat"><b>${a} / ${b}</b>Topics done · ${b-a} left</div><div class="stat"><b>${c} / ${d}</b>Questions done · ${d-c} left</div><div class="stat"><button class="rst" id="rst">Reset progress</button></div></div>
+<div class="bar" style="--c:#16a34a;height:12px"><i style="width:${p}%"></i></div>
+<div class="units">${U.map((u,i)=>{const k=ks[i],q=pct(k.td+k.qd,k.tt+k.qt);return `<div class="uc"><b style="color:${u.c}">${u.n}</b> <small>${k.td}/${k.tt} topics · ${k.qd}/${k.qt} Qs</small><div class="bar" style="--c:${u.c}"><i style="width:${q}%"></i></div>${q}%</div>`}).join("")}</div>`}
+function nav(){const t=[["s","Strategic Summary","#334155"],...U.map((u,i)=>[i,u.n,u.c])];
+$("#nav").innerHTML=t.map(([k,l,c])=>`<button data-v="${k}" style="--c:${c}" class="${String(k)===String(V)?"on":""}">${l}</button>`).join("")}
+const tcard=(x,c)=>`<div class="card ${st[x.id]?"done":""}" style="--c:${c}"><input type="checkbox" data-id="${x.id}" aria-label="Mark ${esc(x.n)} done" ${st[x.id]?"checked":""}><div class="cb"><div class="row"><b class="t">${esc(x.n)}</b><span class="pct">${x.p}%</span></div><div class="bar" style="--c:${c}"><i style="width:${x.p}%"></i></div><div class="badges"><span class="b ${x.d}">${x.d}</span><span class="b">${x.h} h</span><span class="b">${esc(x.ty)}</span><span class="b">~${x.m}M</span><span class="b pr${x.pr}">${PN[x.pr]}</span></div><details><summary>Why it matters and evidence</summary><p>${esc(x.w)}</p><p><b>Evidence:</b> ${esc(x.e)}</p></details></div></div>`;
+const qcard=(x,c)=>`<div class="card ${st[x.id]?"done":""}" style="--c:${c}"><input type="checkbox" data-id="${x.id}" aria-label="Mark question done" ${st[x.id]?"checked":""}><div class="cb"><b class="t" style="font-weight:600">${esc(x.x)}</b><div class="badges"><span class="b">${x.m} marks</span><span class="b">${x.g}</span><span class="b">Est. ${x.p}%</span><span class="b">Confidence: ${x.p>=80?"High":x.p>=60?"Medium":"Low"}</span></div><div class="mut">Evidence: ${esc(x.e)}</div></div></div>`;
+const none='<p class="mut">Nothing to show for this filter.</p>';
+function filt(){return `<div class="tools"><div class="fl">${[["all","All"],["done","Completed"],["todo","Unfinished"]].map(([k,l])=>`<button data-f="${k}" class="${F===k?"on":""}">${l}</button>`).join("")}</div></div>`}
+function unitView(u){const c=u.c;const tabs=[["t","Topics"],["q","Predicted Questions"],["p","Priority"],["g","Study Strategy"]];
+let h=`<div class="sec" style="--c:${c}"><h2>${u.n}: ${u.t}</h2><span class="mut">Syllabus lectures: ${u.lh}L · End Sem marks in this unit last time: ${u.es}/100 (my unit classification)</span></div><div class="tabs">${tabs.map(([k,l])=>`<button data-tb="${k}" style="--c:${c}" class="${TB===k?"on":""}">${l}</button>`).join("")}</div>`;
+if(TB==="t"){const r=u.T.filter(x=>show(x.id));h+=filt()+(r.map(x=>tcard(x,c)).join("")||none)}
+if(TB==="q"){h+=filt();[["L","Long-answer questions"],["S","Short-answer questions"]].forEach(([k,l])=>{const r=u.Q.filter(x=>x.l===k&&show(x.id));h+=`<h3>${l}</h3>`+(r.map(x=>qcard(x,c)).join("")||none)})
+h+=`<h3>By type</h3><p class="mut">Code: ${u.Q.filter(x=>x.g==="Code").length} · Diagram: ${u.Q.filter(x=>x.g==="Diagram").length} · Theory: ${u.Q.filter(x=>x.g==="Theory").length}. This subject has no numericals or formula derivations; "derivation" questions appear as programs and timing diagrams.</p>`}
+if(TB==="p"){["C","H","M","L"].forEach(k=>{const r=u.T.filter(x=>x.pr===k);h+=`<div class="sec" style="--c:${c}"><h2>${PN[k]} priority</h2>${r.length?`<ul>${r.map(x=>`<li><b>${esc(x.n)}</b> (${x.p}%): ${esc(x.w)}</li>`).join("")}</ul>`:'<span class="mut">No topics in this class.</span>'}${k==="L"?'<div class="note">Risk: a low-priority topic can still carry 2 marks. Skim it last; never leave a syllabus topic completely unread.</div>':""}</div>`})}
+if(TB==="g"){const hr=u.T.reduce((s,x)=>s+x.h,0);h+=`<div class="sec" style="--c:${c}"><h3>Recommended sequence</h3><p>${esc(u.S.seq)}</p><h3>Dependencies</h3><p>${esc(u.S.dep)}</p><h3>Estimated completion time</h3><p>${hr} hours for all topics (sum of topic estimates).</p><h3>Formulas, derivations and code to prepare</h3><p>${esc(u.S.key)}</p><h3>Practice order</h3><p>${esc(u.S.prac)}</p></div>`}
+return h}
+function summary(){const A=U.flatMap(u=>u.T);A.forEach(x=>{x.v=x.p/100*x.m;x.r=x.v/x.h});const tot=A.reduce((s,x)=>s+x.v,0);
+const byV=[...A].sort((a,b)=>b.v-a.v),k=Math.ceil(A.length*.2),top=byV.slice(0,k),share=Math.round(top.reduce((s,x)=>s+x.v,0)/tot*100);
+let cum=0,n80=0;for(const x of byV){cum+=x.v;n80++;if(cum/tot>=.8)break}
+const li=(x,extra)=>`<li><b>${esc(x.n)}</b> <small style="color:${U[x.u].c}">${U[x.u].n}</small>: ${extra}</li>`;
+const safe=A.filter(x=>x.d==="Easy"&&x.p>=55).sort((a,b)=>b.p-a.p);
+const roi=[...A].sort((a,b)=>b.r-a.r).slice(0,6);
+const un=U.map(u=>{const hr=u.T.reduce((s,x)=>s+x.h,0),v=u.T.reduce((s,x)=>s+x.p/100*x.m,0);return{u,hr,v,r:v/hr}}).sort((a,b)=>b.r-a.r);
+const sec=(t,c,b)=>`<div class="sec" style="--c:${c}"><h2>${t}</h2>${b}</div>`;
+return `<div class="sec" style="--c:#334155"><h2>Prediction overview</h2><ul>
+<li>End Sem (100): Part A 10 x 2 = 20, Part B 5 x 13 = 65 (each 7+6, with OR), Part C 1 x 15 = 15 (compulsory). Internals (50): Part A 7 x 2, Part B 2 x 12 (6+6), Part C 1 x 12.</li>
+<li>Every ES Part B question is an OR pair from the <b>same unit</b>, so each unit gives one 13M slot with a choice. Mastering one option per unit secures 65M; mastering both removes the risk of a bad pair.</li>
+<li>Part C was Unit II copy/deep-copy in both AT-I and ES, and SPI in AT-II. Prepare copy first, but keep a randomization/inheritance or SPI/APB answer ready in case the examiner switches.</li>
+<li>Papers are code/diagram/theory only; there are no numericals. Observed frequency comes from just 3 papers, so every percentage is a judgement-based estimate, not a statistic.</li></ul></div>
+${sec("Syllabus weightage vs actual paper (End Sem)","#334155",`<table><tr><th>Unit</th><th>Syllabus lectures</th><th>ES marks</th><th>Reading</th></tr>${U.map(u=>`<tr><td style="color:${u.c}"><b>${u.n}</b></td><td>${pct(u.lh,30)}%</td><td>${u.es}%</td><td>${u.es-pct(u.lh,30)>5?"Over-weighted in paper":u.es-pct(u.lh,30)<-5?"Under-weighted":"In line"}</td></tr>`).join("")}</table><small>ES marks are my classification of each question to a unit (casting to U1; testbench classes and test vectors to U3).</small>`)}
+${sec("Part B OR-pairs observed in End Sem","#334155",`<table><tr><th>Unit</th><th>Option (a)</th><th>Option (b)</th></tr><tr><td>I</td><td>VLSI technology + string methods</td><td>Array types + multidimensional array</td></tr><tr><td>II</td><td>Function/task + fork-join</td><td>Inheritance/randomization + constraint inheritance</td></tr><tr><td>III</td><td>Functional/code coverage + covergroup %</td><td>Assertion types + NAND assertion</td></tr><tr><td>IV</td><td>SPI features + modes</td><td>APB signals + state diagram</td></tr><tr><td>V</td><td>4-bit counter + PIPO</td><td>3-bit adder + driver/monitor/scoreboard TB</td></tr></table>`)}
+${sec("Top 20% topics: maximum-marks strategy","#2563eb",`<p>Top ${k} of ${A.length} topics by probability x likely marks:</p><ol>${top.map(x=>li(x,`${x.p}% x ~${x.m}M`)).join("")}</ol><div class="note">These ${k} topics hold about ${share}% of the total value index, and it takes ${n80} of ${A.length} topics to reach 80%. The papers do not support a true 80/20 rule here; the index is relative (OR choices ignored), not exam marks.</div>`)}
+${sec("Safest scoring topics (easy, frequently repeated)","#16a34a",`<ol>${safe.map(x=>li(x,`${x.p}%, ${x.h} h, ${esc(x.ty)}`)).join("")}</ol>`)}
+${sec("Hardest topics","#dc2626",`<ol>${A.filter(x=>x.d==="Hard").map(x=>li(x,`${x.p}%, ${x.h} h. Needs exact SV syntax or timing diagrams under time pressure; examiner expects complete code for 13-15M.`)).join("")}</ol>`)}
+${sec("Fastest units to complete (value index per study hour)","#ea580c",`<table><tr><th>Rank</th><th>Unit</th><th>Hours</th><th>Value index</th><th>Per hour</th></tr>${un.map((x,i)=>`<tr><td>${i+1}</td><td style="color:${x.u.c}"><b>${x.u.n}</b> ${esc(x.u.t)}</td><td>${x.hr}</td><td>${x.v.toFixed(1)}</td><td>${x.r.toFixed(2)}</td></tr>`).join("")}</table>`)}
+${sec("Highest probability-to-effort ratio","#0d9488",`<ol>${roi.map(x=>li(x,`${x.p}% x ~${x.m}M in ${x.h} h = ${x.r.toFixed(1)} per hour`)).join("")}</ol>`)}
+${sec("Recommended overall study sequence","#7c3aed",`<ol><li>Unit I theory: VLSI technology, SoC, design and verification flow (7 h).</li><li>Unit II programming base: loops, tasks/functions, fork-join (7 h).</li><li>Unit I arrays, strings, casting (7 h).</li><li>Unit II classes, copy, inheritance/polymorphism, randomization (11 h).</li><li>Unit IV protocols: SPI, APB, I2C/UART, EDA tools (13 h).</li><li>Unit III: testbench blocks, unique/priority, RTL, coverage, assertions (15 h).</li><li>Unit V integration: counter/PIPO, adder testbench, APB timer (14 h).</li><li>Sweep low-priority topics: interfaces, IP, extern, packages (5 h).</li></ol><small>Order follows dependencies: arrays and loops, then classes, then testbench, then coverage/assertions, then integration. Total about 80 h.</small>`)}
+${sec("Data limitations","#92400e",`<ul><li>Only 3 papers (AT-I, AT-II, ES), all from one semester; the photos supplied twice were treated as duplicates.</li><li>Internals only cover U1-U4 in parts, so U5 and Interfaces/Packages have little or no evidence.</li><li>Photos were legible, but small marks on some Part A items (CO/BL columns) were not used.</li></ul>`)}`}
+function render(){nav();progress();$("#main").innerHTML=V==="s"?summary():unitView(U[V])}
+/* ===== EVENTS ===== */
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+if(t.dataset.v!==undefined){V=t.dataset.v==="s"?"s":+t.dataset.v;TB="t";F="all";render()}
+else if(t.dataset.tb){TB=t.dataset.tb;render()}else if(t.dataset.f){F=t.dataset.f;render()}
+else if(t.id==="rst"&&confirm("Reset all progress? This cannot be undone.")){st={};save();render()}});
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.id)return;
+if(t.checked)st[t.dataset.id]=1;else delete st[t.dataset.id];save();
+if(F!=="all")render();else{t.closest(".card").classList.toggle("done",t.checked);progress()}});
+render();
+</script></body></html>
